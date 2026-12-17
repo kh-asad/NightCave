@@ -1,0 +1,11 @@
+[package]
+name = "devices"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Attack Shark R1 and AULA F75 settings and battery over HID"
+
+[dependencies]
+hidapi = "2"
+serde = { version = "1", features = ["derive"] }
+windows-sys = { version = "0.59", features = ["Win32_UI_Input_KeyboardAndMouse", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_Foundation"] }

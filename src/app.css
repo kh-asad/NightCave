@@ -1,0 +1,40 @@
+/* The interface is neutral on purpose: colour belongs to the lights on the devices. */
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#dde0e3, #191b1e);
+  --ink: light-dark(#16181b, #eef0f2);
+  --ink2: light-dark(#50565d, #a0a7ae);
+  --line: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.15));
+  --line-strong: light-dark(rgb(0 0 0 / 0.26), rgb(255 255 255 / 0.26));
+  --fill: light-dark(rgb(0 0 0 / 0.075), rgb(255 255 255 / 0.09));
+  --raise: light-dark(#f9fafb, #474c52);
+  --knob: light-dark(#fff, #f1f3f5);
+  --side: light-dark(#e9ebed, #222529);
+  --charge: light-dark(#1f8a46, #55c97c);
+  --low: light-dark(#b3261e, #ff8a80);
+  --focus: light-dark(#16181b, #eef0f2);
+  --shadow: light-dark(rgb(22 28 36 / 0.3), rgb(0 0 0 / 0.6));
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.500 3.500L8 1' fill='none' stroke='%23858b92' stroke-width='1.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  font: 14px/1.4 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--desk);
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; user-select: none; cursor: default; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+h1, h2, p { margin: 0; font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.label { color: var(--ink); }
+.note { color: var(--ink2); font-size: 12.5px; line-height: 1.35; letter-spacing: 0.003em; }
+.value { color: var(--ink2); font-variant-numeric: tabular-nums; }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.group { font-size: 15px; font-weight: 600; letter-spacing: -0.006em; margin-bottom: 10px; }
+.push { padding: 5px 13px; border-radius: 8px; background: var(--fill); transition: transform 120ms ease-out, opacity 120ms; }
+.push:active { transform: scale(0.96); opacity: 0.7; }
+.push:disabled { opacity: 0.4; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-contrast: more) {
+  :root { --ink2: var(--ink); --line: var(--ink2); --fill: light-dark(#c6cace, #3a3e43); }
+}
