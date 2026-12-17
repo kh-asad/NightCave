@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "svelte-check --threshold error && vite build",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/release.ps1"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

@@ -34,6 +34,22 @@
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/icon.ico"
-    ]
+    ],
+    "publisher": "Khawaja Asad",
+    "copyright": "Copyright (c) 2026 Khawaja Asad",
+    "license": "MIT",
+    "category": "Utility",
+    "homepage": "https://github.com/kh-asad/NightCave",
+    "shortDescription": "Settings and battery for the Attack Shark R1 and AULA F75",
+    "resources": {
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
+    },
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "installMode": "currentUser"
+      }
+    }
   }
 }
