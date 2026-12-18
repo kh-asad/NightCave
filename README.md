@@ -22,6 +22,8 @@ actions, angle snapping, ripple control, sleep and click debounce.
 
 **Undo.** Made a change you don't like? One click, or Ctrl+Z.
 
+**Looks like yours.** Pick the colours your keyboard and mouse came in, and light or dark for the app.
+
 ## Install
 
 1. Download `NightCave_…_x64-setup.exe` from the [latest release](https://github.com/kh-asad/NightCave/releases/latest).

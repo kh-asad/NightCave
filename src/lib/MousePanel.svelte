@@ -2,6 +2,7 @@
   import type { MouseSettings } from './bridge'
   import DpiTrack from './DpiTrack.svelte'
   import Loader from './Loader.svelte'
+  import { looks, MICE } from './looks.svelte'
   import Segmented from './Segmented.svelte'
   import Select from './Select.svelte'
   import { devices } from './store.svelte'
@@ -22,12 +23,12 @@
   // Each button's label sits beside it, joined by a line. Points are millimetres on the mouse,
   // from its top left; the mouse is 63 by 118.
   const BUTTONS = [
-    { name: 'Left button', x: 18, y: 20, side: -1, row: 0 },
-    { name: 'Right button', x: 45, y: 20, side: 1, row: 0 },
-    { name: 'Wheel', x: 33, y: 24, side: 1, row: 1 },
-    { name: 'Front side button', x: 6.2, y: 42, side: -1, row: 1 },
-    { name: 'Rear side button', x: 6.2, y: 55, side: -1, row: 2 },
-    { name: 'DPI button', x: 33, y: 41, side: 1, row: 2 },
+    { name: 'Left button', x: 18, y: 22, side: -1, row: 0 },
+    { name: 'Right button', x: 45, y: 22, side: 1, row: 0 },
+    { name: 'Wheel', x: 31.3, y: 22, side: 1, row: 1 },
+    { name: 'Front side button', x: 5, y: 45, side: -1, row: 1 },
+    { name: 'Rear side button', x: 5.2, y: 64, side: -1, row: 2 },
+    { name: 'DPI button', x: 31.3, y: 44, side: 1, row: 2 },
   ]
   const LABEL = 142
   const top = $derived(height * 0.5 + 12 - 59 * scale - 56)
@@ -79,6 +80,7 @@
         <h2 class="group">Mouse</h2>
         <Select label="Sleep after" options={SLEEP} value={s.sleep} change={(sleep) => set({ sleep })} />
         <Select label="Click debounce" options={DEBOUNCE} value={s.debounce} change={(debounce) => set({ debounce })} />
+        <Select label="Colour in the picture" options={MICE.map((m, value) => ({ value, text: m.name }))} value={looks.mouse} change={(i) => (looks.mouse = i)} />
       </div>
     </div>
   </div>
@@ -99,10 +101,11 @@
 
 <style>
   .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  path { fill: none; stroke: var(--line-strong); stroke-width: 1; }
-  circle { fill: #c9ced3; }
-  path.lit { stroke: var(--ink); }
-  circle.lit { fill: #16181b; }
+  /* these cross both the page and the white mouse */
+  path { fill: none; stroke: #7f9d90; stroke-width: 1; }
+  circle { fill: #4f8a72; stroke: #f7f2e4; }
+  path.lit { stroke: #4f8a72; stroke-width: 2; }
+  circle.lit { fill: #12382f; }
   .spot { position: absolute; transform: translateY(-32px); }
   .spot .note { display: block; margin-bottom: 3px; padding-left: 2px; }
   .side { position: absolute; top: 0; bottom: 0; right: 40px; max-width: 520px; display: flex; flex-direction: column; justify-content: center; overflow: hidden auto; padding: 8px; margin: 0 -8px; }

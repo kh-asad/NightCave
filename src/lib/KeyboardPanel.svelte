@@ -3,6 +3,7 @@
   import ColorEditor from './ColorEditor.svelte'
   import { EFFECTS, MULTI, OWN, PALETTE, PER_KEY } from './effects'
   import Loader from './Loader.svelte'
+  import { KEYBOARDS, looks } from './looks.svelte'
   import Segmented from './Segmented.svelte'
   import Select from './Select.svelte'
   import Slider from './Slider.svelte'
@@ -105,6 +106,11 @@
       <Segmented label="Knob" options={[{ value: 0, text: 'Volume' }, { value: 1, text: 'Lighting' }]} value={s.knob} change={(knob) => set({ knob })} /></div>
     <Select label="Light bar" options={[{ value: 0, text: 'Off' }, { value: 3, text: 'Steady' }, { value: 2, text: 'Breathing' }, { value: 1, text: 'Filling' }]} value={s.side} change={(side) => set({ side })} />
   </div>
+  </div>
+  <!-- only the drawing, so it works over Bluetooth too -->
+  <div class="rest">
+    <h2 class="group">Picture</h2>
+    <Select label="Colour" options={KEYBOARDS.map((k, value) => ({ value, text: k.name }))} value={looks.keyboard} change={(i) => (looks.keyboard = i)} />
   </div>
 {:else}
   <div class="empty">
