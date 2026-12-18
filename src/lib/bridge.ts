@@ -64,6 +64,8 @@ export interface Bridge {
   keyboardSet(settings: KeyboardSettings): Promise<unknown>
   keyboardColors(colors: Rgb[]): Promise<unknown>
   keyboardPalettes(palettes: Rgb[][]): Promise<unknown>
+  /** the window's own theme; null follows Windows */
+  setTheme(theme: 'light' | 'dark' | null): Promise<unknown>
 }
 
 const real: Bridge = {
@@ -75,6 +77,7 @@ const real: Bridge = {
   keyboardSet: (settings) => invoke('keyboard_set', { settings }),
   keyboardColors: (colors) => invoke('keyboard_colors', { colors }),
   keyboardPalettes: (palettes) => invoke('keyboard_palettes', { palettes }),
+  setTheme: (theme) => invoke('set_theme', { theme }),
 }
 
 /** Pretend devices for designing in a plain browser. `?state=asleep|absent|fail|loading|
@@ -136,6 +139,7 @@ function simulated(): Bridge {
     keyboardSet: (v) => work(() => (s.keyboard.settings = v)),
     keyboardColors: (c) => work(() => (s.keyboard.colors = c)),
     keyboardPalettes: (p) => work(() => (s.keyboard.palettes = p)),
+    setTheme: async () => {},
   }
 }
 

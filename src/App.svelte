@@ -1,4 +1,5 @@
 <script lang="ts">
+  import icon from '../icon-small.svg'
   import Battery from './lib/Battery.svelte'
   import type { Link, Rgb } from './lib/bridge'
   import { moves, OWN, PER_KEY, preview } from './lib/effects'
@@ -9,8 +10,10 @@
   import Loader from './lib/Loader.svelte'
   import Mouse from './lib/Mouse.svelte'
   import MousePanel from './lib/MousePanel.svelte'
+  import Segmented from './lib/Segmented.svelte'
   import { Spring } from './lib/spring.svelte'
   import { devices } from './lib/store.svelte'
+  import { CHOICES, theme } from './lib/theme.svelte'
 
   type View = 'desk' | 'keyboard' | 'mouse'
   let view = $state<View>('desk')
@@ -19,7 +22,7 @@
 
   // ------------------------------------------------ where the two devices are
   // Both are drawn at the same scale: the F75 is 323 mm wide, the R1 63 by 118 mm.
-  const KB = 684, KB_H = 284 // the keyboard drawing's own size
+  const KB = 684, KB_H = 297 // the keyboard drawing's own size
   const MM = KB / 323
   const M = 63 * MM, M_H = 118 * MM
 
@@ -117,6 +120,16 @@
     return () => cancelAnimationFrame(id)
   })
 
+  // ------------------------------------------------ the mouse's light
+  // The app hears about the mouse's own DPI button too, once the settings have been read.
+  let flash = $state.raw<{ color: string; n: number } | null>(null)
+  let stage = -1, flashes = 0
+  $effect(() => {
+    const m = devices.mouseSettings.shown
+    if (m && stage >= 0 && m.active !== stage) flash = { color: `rgb(${m.stageLights[m.active].join(' ')})`, n: ++flashes }
+    stage = m?.active ?? -1
+  })
+
   // colouring single keys: show every stroke at once, send when the hand rests
   let brush = $state<Rgb>([255, 0, 0])
   let stroke = $state.raw<Rgb[] | null>(null)
@@ -140,10 +153,6 @@
   const saving = $derived(remotes.some((r) => r.busy))
   const error = $derived(remotes.map((r) => r.error).find(Boolean) ?? null)
   const undoable = $derived(remotes.filter((r) => r.history.length))
-  const stageLight = $derived.by(() => {
-    const m = devices.mouseSettings.shown
-    return m ? m.stageLights[m.active] : null
-  })
   function undo() {
     const n = Math.max(...undoable.map((r) => r.latest))
     for (const r of undoable.filter((r) => r.latest === n)) r.undo()
@@ -163,12 +172,12 @@
   <div class="device" style:width="{KB}px" style:transform={put(kb)} style:opacity={kb.o.value} inert={view !== 'keyboard'} class:quiet={devices.keyboard.battery === null && !devices.keyboard.charging}>
     <div class="cable" class:in={devices.keyboard.charging}><i></i></div>
     <div class="shadow"></div>
-    <Keyboard lights={painted} paint={view === 'keyboard' && light?.effect === PER_KEY && !devices.keyboard.bluetooth ? paint : undefined} />
+    <Keyboard lights={painted} bar={light?.side} moving={view === 'keyboard'} paint={view === 'keyboard' && light?.effect === PER_KEY && !devices.keyboard.bluetooth ? paint : undefined} />
   </div>
   <div class="device mouse" style:width="{M}px" style:transform={put(mouse)} style:opacity={mouse.o.value} inert class:quiet={devices.mouse.battery === null && !devices.mouse.charging}>
     <div class="cable" class:in={devices.mouse.charging}><i></i></div>
     <div class="shadow"></div>
-    <Mouse light={stageLight} {picked} />
+    <Mouse {picked} {flash} />
   </div>
 
   <nav aria-label="Your devices" class:gone={view !== 'desk'} inert={view !== 'desk'}>
@@ -194,6 +203,7 @@
   </nav>
 
   {#if !here.keyboard && !here.mouse}
+    <div class="brand"><img src={icon} width="26" height="26" alt="" />NightCave</div>
     {#if waiting}
       <div class="nobody"><Loader text="Looking for your devices" slow="Press a key or move the mouse to wake them" /></div>
     {:else}
@@ -206,6 +216,11 @@
       </div>
     {/if}
   {/if}
+
+  <!-- at the bottom, clear of the cables that come in from the top -->
+  <div class="theme" class:gone={view !== 'desk'} inert={view !== 'desk'}>
+    <Segmented label="Appearance" options={CHOICES} value={theme.choice} change={theme.set} />
+  </div>
 
   {#if view !== 'desk'}
     <header>
@@ -250,23 +265,25 @@
   .shadow { position: absolute; z-index: -1; pointer-events: none; inset: 5% 1.5% -3%; border-radius: 22px; background: var(--shadow); filter: blur(18px); }
   .mouse .shadow { border-radius: 45% 45% 50% 50%; inset: 5% 2% -4%; filter: blur(12px); }
 
-  nav { transition: opacity 220ms ease-out; }
-  nav.gone { opacity: 0; transition-duration: 110ms; }
+  .theme { position: absolute; right: 16px; bottom: 16px; width: 204px; }
+  nav, .theme { transition: opacity 220ms ease-out; }
+  .gone { opacity: 0; transition-duration: 110ms; }
   .spot { position: absolute; display: grid; justify-items: center; padding-bottom: 20px; border-radius: 28px; transition: background 180ms ease-out, opacity 220ms ease-out; }
   .spot:hover { background: var(--fill); }
   .spot:active { background: var(--line); transition-duration: 0ms; }
   .name { font-size: 15px; font-weight: 600; letter-spacing: -0.006em; margin-bottom: 9px; }
   .status { color: var(--ink2); margin-top: 8px; }
 
+  .brand { position: absolute; left: 20px; top: 15px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -0.006em; animation: arrive 240ms ease-out; }
   /* the plug hangs to the middle of the window, whatever its height */
   .nobody { position: absolute; left: 50%; top: calc(50% - 12px); width: 360px; margin-left: -180px; text-align: center; animation: arrive 320ms ease-out; }
   .nobody svg { position: absolute; left: 50%; bottom: calc(100% + 30px); margin-left: -17px; animation: lower 620ms cubic-bezier(0.2, 0.8, 0.3, 1); }
   .nobody h1 { font-size: 22px; letter-spacing: -0.016em; margin-bottom: 6px; }
   .nobody p { color: var(--ink2); text-wrap: balance; }
-  .lead { stroke: light-dark(#40454b, #4a5057); stroke-width: 6; }
-  .plug { fill: light-dark(#2b2f34, #5b626a); }
-  .metal { fill: light-dark(#a9b0b7, #9aa1a9); }
-  .holes { stroke: light-dark(#4d545b, #2d3136); stroke-width: 4; }
+  .lead { stroke: light-dark(#3a423e, #55635b); stroke-width: 6; }
+  .plug { fill: light-dark(#262c29, #6a7a70); }
+  .metal { fill: light-dark(#a9aca0, #b4b8a8); }
+  .holes { stroke: light-dark(#4b524c, #2c3530); stroke-width: 4; }
   @keyframes lower { from { transform: translateY(-60px) } }
 
   header { position: absolute; inset: 0 0 auto; height: 56px; padding: 0 20px; display: flex; align-items: center; gap: 10px; animation: arrive 240ms ease-out; }
@@ -288,8 +305,8 @@
   /* the cable comes in from behind the desk and slides home */
   .cable { position: absolute; z-index: -1; left: 50%; bottom: calc(100% - 6px); width: 18px; height: 1400px; margin-left: -9px; opacity: 0; transform: translateY(-70px); transition: transform 420ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 200ms; }
   .cable.in { opacity: 1; transform: none; }
-  .cable::before { content: ''; position: absolute; inset: 0 6px 20px; background: light-dark(#40454b, #4a5057); }
-  .cable i { position: absolute; inset: auto 0 0; height: 26px; border-radius: 5px 5px 2px 2px; background: light-dark(#2b2f34, #5b626a); }
+  .cable::before { content: ''; position: absolute; inset: 0 6px 20px; background: light-dark(#3a423e, #55635b); }
+  .cable i { position: absolute; inset: auto 0 0; height: 26px; border-radius: 5px 5px 2px 2px; background: light-dark(#262c29, #6a7a70); }
   .hand { inset: 56px 0 0; transform: translateX(36px); }
   .error { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 9px 16px; border-radius: 10px; background: var(--ink); color: var(--desk); animation: arrive 180ms ease-out; }
   @media (prefers-reduced-motion: reduce) { .panel, .cable { transform: none !important; } .nobody svg { animation: none; } }

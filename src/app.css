@@ -1,20 +1,21 @@
-/* The interface is neutral on purpose: colour belongs to the lights on the devices. */
+/* Forest and Parchment, from the logo (BRAND.md). Nothing here is bright except the charging and
+   low battery colours, so the lights on the devices stand out. */
 :root {
   color-scheme: light dark;
-  --desk: light-dark(#dde0e3, #191b1e);
-  --ink: light-dark(#16181b, #eef0f2);
-  --ink2: light-dark(#50565d, #a0a7ae);
-  --line: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.15));
-  --line-strong: light-dark(rgb(0 0 0 / 0.26), rgb(255 255 255 / 0.26));
-  --fill: light-dark(rgb(0 0 0 / 0.075), rgb(255 255 255 / 0.09));
-  --raise: light-dark(#f9fafb, #474c52);
-  --knob: light-dark(#fff, #f1f3f5);
-  --side: light-dark(#e9ebed, #222529);
-  --charge: light-dark(#1f8a46, #55c97c);
-  --low: light-dark(#b3261e, #ff8a80);
-  --focus: light-dark(#16181b, #eef0f2);
-  --shadow: light-dark(rgb(22 28 36 / 0.3), rgb(0 0 0 / 0.6));
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.500 3.500L8 1' fill='none' stroke='%23858b92' stroke-width='1.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --desk: light-dark(#eee7d3, #102d26);
+  --ink: light-dark(#12382f, #eee7d3);
+  --ink2: light-dark(#4a5f55, #a9b8a8);
+  --line: light-dark(rgb(18 56 47 / 0.17), rgb(238 231 211 / 0.16));
+  --line-strong: light-dark(rgb(18 56 47 / 0.32), rgb(238 231 211 / 0.28));
+  --fill: light-dark(rgb(18 56 47 / 0.09), rgb(238 231 211 / 0.1));
+  --raise: light-dark(#fffdf6, #3d6356);
+  --knob: light-dark(#fffdf6, #f7f2e4);
+  --side: light-dark(#f7f2e4, #183c33);
+  --charge: light-dark(#1b7f3f, #74dc8c);
+  --low: light-dark(#b3261e, #ff9d90);
+  --focus: light-dark(#12382f, #eee7d3);
+  --shadow: light-dark(rgb(40 44 28 / 0.34), rgb(0 0 0 / 0.55));
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.500 3.500L8 1' fill='none' stroke='%237f9186' stroke-width='1.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   font: 14px/1.4 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
   color: var(--ink);
   background: var(--desk);
@@ -36,5 +37,5 @@ h1, h2, p { margin: 0; font: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (prefers-contrast: more) {
-  :root { --ink2: var(--ink); --line: var(--ink2); --fill: light-dark(#c6cace, #3a3e43); }
+  :root { --ink2: var(--ink); --line: var(--ink2); --fill: light-dark(#d3ccb5, #2c5447); }
 }

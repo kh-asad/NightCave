@@ -25,6 +25,10 @@ firmware commands here, and there shouldn't be.
 
 `cargo run --example keyboard_writes write` checks every kind of keyboard write and puts it all back.
 
+## The logo
+
+[BRAND.md](BRAND.md) has the logo, colours and wording. `npm run icons` makes the icon files.
+
 ## Releasing
 
 Set the version in `package.json` and `src-tauri/tauri.conf.json`, then run `npm run release`. It
